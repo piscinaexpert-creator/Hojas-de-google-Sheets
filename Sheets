@@ -1,0 +1,99 @@
+12:51:43 p.m.	Información	El resultado de registro es demasiado largo. Se está truncando el resultado. ESTRUCTURA DE GOOGLE SHEETS: Sistema Facturacion PiscinaExpert
+====================================
+
+HOJA: INSTRUCCIONES (Filas: 3, Cols: 1)
+------------------------------------
+Fila 1 -> A1: SISTEMA DE FACTURACIÓN PISCINA EXPERT — GUÍA COMPLETA
+Fila 3 -> A3: DISEÑO DE LA FACTURA (versión limpia)
+---------------------------------------
+La hoja FACTURA muestra únicamente lo que se imprimirá o enviará al cliente.
+Todo el panel de control e instrucciones internas están a la derecha (columnas I-K)
+y NO se incluyen en el PDF ni en la impresión.
+
+Elementos visibles para el cliente:
+• Logotipo (espacio reservado arriba a la izquierda)
+• Título FACTURA + Número + Fecha de emisión + Fecha de vencimiento
+• Datos de PISCINA EXPERT (teléfono, correo, dirección)
+• Datos del cliente (nombre, dirección, teléfono, ubicación de la piscina)
+• Tabla limpia: Descripción | Período facturado | Cantidad | Precio unitario | Importe
+• Subtotal → Descuento → TOTAL (destacado en azul suave)
+• Notas
+• Mensaje de agradecimiento
+
+NO se muestran datos bancarios (según su indicación).
+
+CÓMO USAR
+---------
+1. Seleccione el cliente en la celda amarilla F8.
+2. Menú "Piscina Expert" → Calcular fechas del cliente.
+3. Revise el período facturado (celda C15, amarilla) y ajústelo si es necesario.
+4. Menú → Guardar factura en historial.
+5. Menú → Exportar factura a PDF.
+
+Para registrar pagos use el menú → Registrar pago / abono.
+
+INSTALACIÓN DEL CÓDIGO (solo una vez)
+-------------------------------------
+1. Extensiones → Apps Script
+2. Borrar todo y pegar el contenido de Codigo_Apps_Script.gs
+3. Guardar y recargar la hoja
+4. Autorizar la primera vez que use el menú
+
+DATOS DE LA EMPRESA
+-------------------
+Hoja CONFIGURACIÓN → complete las celdas amarillas (teléfono, correo, dirección, etc.).
+
+Los clientes que empiezan con "DEMO" son de prueba y pueden eliminarse.
+
+
+HOJA: CONFIGURACIÓN (Filas: 41, Cols: 5)
+------------------------------------
+Fila 2 -> B2: CONFIGURACIÓN DEL SISTEMA — PISCINA EXPERT
+Fila 3 -> B3: Modifique únicamente las celdas en amarillo (editables). Las demás se calculan automáticamente.
+Fila 5 -> B5: DATOS DE PISCINA EXPERT
+Fila 6 -> B6: Nombre comercial
+Fila 7 -> B7: Teléfono | C7: 809-513-9899
+Fila 8 -> B8: Correo electrónico | C8: piscinaexpert@gmail.com
+Fila 9 -> B9: Dirección comercial | C9: Calle 10, #21 La Zueza II 
+Fila 10 -> B10: Ciudad / Provincia | C10: Santiago, República Dominicana
+Fila 11 -> B11: Banco
+Fila 12 -> B12: Tipo de cuenta | C12: Corriente / Ahorros
+Fila 13 -> B13: Número de cuenta
+Fila 14 -> B14: Titular de la cuenta | C14: PISCINA EXPERT
+Fila 15 -> B15: Instrucciones de pago adicionales | C15: Favor enviar comprobante de pago por WhatsApp.
+Fila 17 -> B17: PARÁMETROS DEL SISTEMA
+Fila 18 -> B18: Moneda | C18: RD$
+Fila 19 -> B19: Días de anticipación para emitir factura | C19: 1
+Fila 20 -> B20: Prefijo de numeración de facturas | C20: PE-
+Fila 21 -> B21: Año base de numeración (se actualiza automático) | C21: 2026
+Fila 22 -> B22: Próximo número consecutivo | C22: 12
+Fila 23 -> B23: Formato de número completo (ejemplo) | C23: PE-2026-001
+Fila 25 -> B25: LISTAS DESPLEGABLES (no modificar estructura)
+Fila 26 -> B26: Frecuencias de facturación | C26: Métodos de pago | D26: Estados de factura | E26: Tipos de servicio
+Fila 27 -> B27: Mensual | C27: Transferencia | D27: PENDIENTE | E27: Mantenimiento periódico de piscina
+Fila 28 -> B28: Quincenal | C28: Depósito | D28: PARCIALMENTE PAGADA | E28: Limpieza de jacuzzi
+Fila 29 -> C29: Efectivo | D29: PAGADA | E29: Mantenimiento + productos químicos
+Fila 30 -> C30: Cheque | D30: VENCIDA | E30: Servicio especial / puntual
+Fila 33 -> B33: INSTRUCCIONES RÁPIDAS
+Fila 34 -> B34: 1. Complete los datos de PISCINA EXPERT (celdas amarillas de la sección superior).
+Fila 35 -> B35: 2. Ajuste los días de anticipación (por defecto 1 día antes de la fecha fija de pago).
+
+
+HOJA: CLIENTES (Filas: 100, Cols: 15)
+------------------------------------
+Fila 1 -> A1: .; | B1: Nombre / Razón social | C1: Teléfono | D1: Dirección | E1: Ubicación de la piscina | F1: Tipo de servicio | G1: Incluye Quimicos | H1: Dias de Mantenimiento | I1: Frecuencia | J1: Día fijo de pago 1 | K1: Día fijo de pago 2 (opcional) | L1: Tarifa por período (RD$) | M1: Fecha inicio contrato | N1: Estado | O1: ID + Nombre
+Fila 2 -> A2: PE-C-001 | B2: [Dato ejemplo] | C2: [Dato ejemplo] | D2: [Dato ejemplo] | E2: [Dato ejemplo] | F2: [Dato ejemplo] | G2: [Dato ejemplo] | H2: [Dato ejemplo] | I2: [Dato ejemplo] | J2: [Dato ejemplo] | L2: [Dato ejemplo] | M2: [Dato ejemplo] | N2: [Dato ejemplo] | O2: [FÓRMULA: =IF(A2="","",A2&" - "&B2) | VALOR: PE-C-001 - Luxury Porto 09]
+Fila 3 -> A3: PE-C-002 | B3: [Dato ejemplo] | C3: [Dato ejemplo] | D3: [Dato ejemplo] | E3: [Dato ejemplo] | F3: [Dato ejemplo] | G3: [Dato ejemplo] | H3: [Dato ejemplo] | I3: [Dato ejemplo] | J3: [Dato ejemplo] | L3: [Dato ejemplo] | M3: [Dato ejemplo] | N3: [Dato ejemplo] | O3: [FÓRMULA: =IF(A3="","",A3&" - "&B3) | VALOR: PE-C-002 - Ribeira X]
+Fila 4 -> A4: PE-C-003 | B4: [Dato ejemplo] | C4: [Dato ejemplo] | D4: [Dato ejemplo] | E4: [Dato ejemplo] | F4: [Dato ejemplo] | G4: [Dato ejemplo] | H4: [Dato ejemplo] | I4: [Dato ejemplo] | J4: [Dato ejemplo] | L4: [Dato ejemplo] | M4: [Dato ejemplo] | N4: [Dato ejemplo] | O4: [FÓRMULA: =IF(A4="","",A4&" - "&B4) | VALOR: PE-C-003 - Ranfis]
+Fila 5 -> A5: PE-C-004 | B5: [Dato ejemplo] | C5: [Dato ejemplo] | D5: [Dato ejemplo] | E5: [Dato ejemplo] | F5: [Dato ejemplo] | G5: [Dato ejemplo] | H5: [Dato ejemplo] | I5: [Dato ejemplo] | J5: [Dato ejemplo] | L5: [Dato ejemplo] | M5: [Dato ejemplo] | N5: [Dato ejemplo] | O5: [FÓRMULA: =IF(A5="","",A5&" - "&B5) | VALOR: PE-C-004 - Ramfis 2]
+Fila 6 -> A6: PE-C-005 | B6: [Dato ejemplo] | C6: [Dato ejemplo] | D6: [Dato ejemplo] | E6: [Dato ejemplo] | F6: [Dato ejemplo] | G6: [Dato ejemplo] | H6: [Dato ejemplo] | I6: [Dato ejemplo] | J6: [Dato ejemplo] | L6: [Dato ejemplo] | M6: [Dato ejemplo] | N6: [Dato ejemplo] | O6: [FÓRMULA: =IF(A6="","",A6&" - "&B6) | VALOR: PE-C-005 - Ramfis 3]
+Fila 7 -> A7: PE-C-006 | B7: [Dato ejemplo] | E7: [Dato ejemplo] | F7: [Dato ejemplo] | G7: [Dato ejemplo] | H7: [Dato ejemplo] | I7: [Dato ejemplo] | J7: [Dato ejemplo] | L7: [Dato ejemplo] | N7: [Dato ejemplo] | O7: [FÓRMULA: =IF(A7="","",A7&" - "&B7) | VALOR: PE-C-006 - Washintong]
+Fila 8 -> A8: PE-C-007 | B8: [Dato ejemplo] | E8: [Dato ejemplo] | F8: [Dato ejemplo] | G8: [Dato ejemplo] | L8: [Dato ejemplo] | O8: [FÓRMULA: =IF(A8="","",A8&" - "&B8) | VALOR: PE-C-007 - Alex]
+Fila 9 -> A9: PE-C-008 | B9: [Dato ejemplo] | E9: [Dato ejemplo] | F9: [Dato ejemplo] | G9: [Dato ejemplo] | L9: [Dato ejemplo] | O9: [FÓRMULA: =IF(A9="","",A9&" - "&B9) | VALOR: PE-C-008 - Jorge Medrano]
+Fila 10 -> A10: PE-C-009 | B10: [Dato ejemplo] | E10: [Dato ejemplo] | F10: [Dato ejemplo] | G10: [Dato ejemplo] | L10: [Dato ejemplo] | O10: [FÓRMULA: =IF(A10="","",A10&" - "&B10) | VALOR: PE-C-009 - Nicolas]
+Fila 11 -> A11: PE-C-010 | B11: [Dato ejemplo] | E11: [Dato ejemplo] | F11: [Dato ejemplo] | G11: [Dato ejemplo] | L11: [Dato ejemplo] | O11: [FÓRMULA: =IF(A11="","",A11&" - "&B11) | VALOR: PE-C-010 - Aldre]
+Fila 12 -> A12: PE-C-011 | B12: [Dato ejemplo] | E12: [Dato ejemplo] | F12: [Dato ejemplo] | G12: [Dato ejemplo] | L12: [Dato ejemplo] | O12: [FÓRMULA: =IF(A12="","",A12&" - "&B12) | VALOR: PE-C-011 - Delia]
+Fila 13 -> A13: PE-C-012 | B13: [Dato ejemplo] | E13: [Dato ejemplo] | F13: [Dato ejemplo] | G13: [Dato ejemplo] | L13: [Dato ejemplo] | O13: [FÓRMULA: =IF(A13="","",A13&" - "&B13) | VALOR: PE-C-012 - Mathew]
+Fila 14 -> A14: PE-C-013 | B14: [Dato ejemplo] | E14: [Dato ejemplo] | F14: [Dato ejemplo] | G14: [Dato ejemplo] | L14: [Dato ejemplo] | O14: [FÓRMULA: =IF(A14="","",A14&" - "&B14) | VALOR: PE-C-013 - Renso]
+Fila 15 -> A15: PE-C-014 | B15: [Dato ejemplo] | E15: [Dato ejemplo] | F15: [Dato ejemplo] | G15: [Dato ejemplo] | L15: [Dato ejemplo] | O15: [FÓRMULA: =IF(A15="","",A15&" - "&B15) | VALOR: PE-C-014 - Eduardo Fern]
+Fila 16 -> A16: PE-C-015 | B16: [Dato ejemplo] | E16: [Dato ejemplo] | F16: [Dato ejemplo] | G16: [Dato ejemplo] | L16: [Dato ejemplo] | 
