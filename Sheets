@@ -94,6 +94,68 @@ Fila 10 -> A10: PE-C-009 | B10: [Dato ejemplo] | E10: [Dato ejemplo] | F10: [Dat
 Fila 11 -> A11: PE-C-010 | B11: [Dato ejemplo] | E11: [Dato ejemplo] | F11: [Dato ejemplo] | G11: [Dato ejemplo] | L11: [Dato ejemplo] | O11: [FÓRMULA: =IF(A11="","",A11&" - "&B11) | VALOR: PE-C-010 - Aldre]
 Fila 12 -> A12: PE-C-011 | B12: [Dato ejemplo] | E12: [Dato ejemplo] | F12: [Dato ejemplo] | G12: [Dato ejemplo] | L12: [Dato ejemplo] | O12: [FÓRMULA: =IF(A12="","",A12&" - "&B12) | VALOR: PE-C-011 - Delia]
 Fila 13 -> A13: PE-C-012 | B13: [Dato ejemplo] | E13: [Dato ejemplo] | F13: [Dato ejemplo] | G13: [Dato ejemplo] | L13: [Dato ejemplo] | O13: [FÓRMULA: =IF(A13="","",A13&" - "&B13) | VALOR: PE-C-012 - Mathew]
+
+
 Fila 14 -> A14: PE-C-013 | B14: [Dato ejemplo] | E14: [Dato ejemplo] | F14: [Dato ejemplo] | G14: [Dato ejemplo] | L14: [Dato ejemplo] | O14: [FÓRMULA: =IF(A14="","",A14&" - "&B14) | VALOR: PE-C-013 - Renso]
 Fila 15 -> A15: PE-C-014 | B15: [Dato ejemplo] | E15: [Dato ejemplo] | F15: [Dato ejemplo] | G15: [Dato ejemplo] | L15: [Dato ejemplo] | O15: [FÓRMULA: =IF(A15="","",A15&" - "&B15) | VALOR: PE-C-014 - Eduardo Fern]
 Fila 16 -> A16: PE-C-015 | B16: [Dato ejemplo] | E16: [Dato ejemplo] | F16: [Dato ejemplo] | G16: [Dato ejemplo] | L16: [Dato ejemplo] | 
+
+1:18:37 p.m.	Información	El resultado de registro es demasiado largo. Se está truncando el resultado. HOJA: FACTURA
+------------------------------------
+Fila 2 -> E2: FACTURA | I2: CONTROL INTERNO (no se imprime)
+Fila 3 -> E3: Nº Factura | F3: [FÓRMULA: =IF(F5="", "", 'CONFIGURACIÓN'!C20 & YEAR(F5) & "-" & TEXT(IFERROR(INDEX('CONFIGURACIÓN'!C:C, 22), 0), "000"))
+ | VAL: PE-2026-012]
+Fila 4 -> E4: Generada  | F4: [FÓRMULA: =IF(F5="", "", F5-IFERROR(INDEX('CONFIGURACIÓN'!C:C, 19), 0))
+ | VAL: 27/11/2026] | I4: ID Cliente | J4: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!A:A,MATCH(F8,CLIENTES!B:B,0)),"")) | VAL: ]
+Fila 5 -> E5: Vencimiento | F5: [FÓRMULA: =IF(F8="", "", 
+  IF(UPPER(IFERROR(INDEX(CLIENTES!I:I, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), ""))="QUINCENAL", 
+    MIN(
+      IF(IF(J11="", TODAY(), J11)<>J11, IF(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0))))>=TODAY(), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0)))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, 1), 0))))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0))))),
+      IF(IF(J11="", TODAY(), J11)<>J11, IF(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!K:K, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0))))>=TODAY(), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!K:K, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0)))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, MIN(IFERROR(INDEX(CLIENTES!K:K, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, 1), 0))))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!K:K, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0)))))
+    ), 
+    IF(IF(J11="", TODAY(), J11)<>J11, IF(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0))))>=TODAY(), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0)))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11))+1, 1), 0))))), DATE(YEAR(IF(J11="", TODAY(), J11)), MONTH(IF(J11="", TODAY(), J11)), MIN(IFERROR(INDEX(CLIENTES!J:J, MATCH(LEFT(F8, FIND(" - ", F8&" - ")-1), CLIENTES!A:A, 0)), 0), DAY(EOMONTH(IF(J11="", TODAY(), J11), 0)))))
+  )
+)
+ | VAL: 28/11/2026] | I5: Frecuencia | J5: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!I:I,MATCH(F8,CLIENTES!B:B,0)),"")) | VAL: ]
+Fila 6 -> I6: Día pago 1 | J6: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!J:J,MATCH(F8,CLIENTES!B:B,0)),"")) | VAL: ]
+Fila 7 -> B7: PISCINA EXPERT | E7: Facturar a: | I7: Día pagó 2 | J7: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!K:K,MATCH(F8,CLIENTES!B:B,0)),"")) | VAL: ]
+Fila 8 -> B8: 809-513-9899 | E8: Cliente → | F8: PE-C-002 - Ribeira X | I8: Tarifa | J8: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!L:L,MATCH(F8,CLIENTES!B:B,0)),"")) | VAL: ]
+Fila 9 -> B9: PiscinaExpert@gmail.com | E9: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!B:B,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),"")) | VAL: Ribeira X] | I9: Días anticipación | J9: [FÓRMULA: ='CONFIGURACIÓN'!C19 | VAL: 1]
+Fila 10 -> B10: Calle 10, #21 La Zueza II  | E10: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!D:D,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),"")) | VAL: Calle Ponce]
+Fila 11 -> B11: Santiago De Los Caballeros | E11: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!C:C,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),"")) | VAL: 809-548-4301] | I11: Mes a facturar  >>>>
+Fila 12 -> B12: Repupblica Dominicana | E12: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!E:E,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),"")) | VAL: Piscina Ruf Top] | I12: Inicio período
+Fila 13 -> I13: Fin período
+Fila 14 -> B14: Descripción | C14: Período facturado | D14: Cant. | E14: Precio unit. | F14: Importe
+Fila 15 -> B15: [FÓRMULA: =IF(F8="","",
+"Mant. Fijo" &
+IF(IFERROR(INDEX(CLIENTES!H:H,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),"")<>"",
+" - "&IFERROR(INDEX(CLIENTES!H:H,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),""),"") &
+IF(OR(
+  UPPER(IFERROR(INDEX(CLIENTES!G:G,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),""))="SÍ",
+  UPPER(IFERROR(INDEX(CLIENTES!G:G,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),""))="SI"
+)," + Químicos","")
+) | VAL: Mant. Fijo - Lunes] | C15: [FÓRMULA: =IF(F5="", "", DAY(F5) & "/" & CHOOSE(MONTH(F5), "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre") & "/" & YEAR(F5))
+ | VAL: 28/noviembre/2026] | D15: 1 | E15: [FÓRMULA: =IF(F8="","",IFERROR(INDEX(CLIENTES!L:L,MATCH(LEFT(F8,FIND(" - ",F8)-1),CLIENTES!A:A,0)),0)) | VAL: RD$5,000.00] | F15: [FÓRMULA: =IF(OR(D15="",E15=""),"",D15*E15) | VAL: RD$5,000.00] | I15: Cantidad pagada (manual) | J15: RD$0.00
+Fila 16 -> I16: Saldo pendiente | J16: [FÓRMULA: =F21-J15 | VAL: RD$5,000.00]
+Fila 18 -> I18: Estado | J18: [FÓRMULA: =IF(F21=0,"",IF(J16<=0,"PAGADA",IF(AND(J15>0,J16>0),"PARCIALMENTE PAGADA",IF(AND(F5<>"",F5<TODAY()),"VENCIDA","PENDIENTE")))) | VAL: PENDIENTE]
+Fila 19 -> E19: Subtotal | F19: [FÓRMULA: =SUM(F15:F18) | VAL: RD$5,000.00]
+Fila 20 -> E20: Reposiciones | I20: INSTRUCCIONES RÁPIDAS
+Fila 21 -> E21: TOTAL | F21: [FÓRMULA: =F19+F20 | VAL: RD$5,000.00] | I21: 1. Seleccione cliente en F8 (amarillo)
+Fila 22 -> I22: 2. Menú → Calcular fechas del cliente
+Fila 23 -> B23: Notas: | I23: 3. Revise período y fechas
+Fila 24 -> B24: Favor enviar comprobante de pago por WhatsApp. | I24: 4. Menú → Guardar factura
+Fila 25 -> I25: 5. Menú → Exportar a PDF
+Fila 26 -> I26: 6. Para pagos: Menú → Registrar pago
+Fila 27 -> B27: ¡Gracias por confiar en PISCINA EXPERT!
+
+
+HOJA: HISTORIAL
+------------------------------------
+Fila 1 -> A1: HISTORIAL DE FACTURAS
+Fila 3 -> A3: Nº Factura | B3: ID Cliente | C3: Nombre Cliente | D3: Fecha Emisión | E3: Fecha Envío | F3: Período Facturado | G3: Fecha Vencimiento | H3: Importe Total | I3: Total Pagado | J3: Saldo Pendiente | K3: Estado | L3: Último Método Pago | M3: Última Fecha Pago
+Fila 4 -> A4: PE-2026-001
+Fila 5 -> A5: PE-2026-002 | C5: PE-C-022 - Maria Caridad | D5: 30/10/2026 | E5: 30/10/2026 | F5: 1/10/2026 | G5: 29/10/2026 | H5: 6,000.00 | I5: 0.00 | J5: 6,000.00 | K5: VENCIDA
+Fila 6 -> A6: PE-2026-003 | C6: PE-C-032 - Luis Jose  | D6: 30/10/2026 | E6: 30/10/2026 | F6: 15 al 30 de 10/2026 | G6: 29/10/2026 | H6: 3,000.00 | I6: 0.00 | J6: 3,000.00 | K6: VENCIDA
+Fila 7 -> A7: PE-2026-004 | C7: PE-C-023 - Naika Henrriquez | D7: 30/10/2026 | E7: 30/10/2026 | F7: 1/10/2026 | G7: 29/10/2026 | H7: 10,000.00 | I7: 0.00 | J7: 10,000.00 | K7: VENCIDA
+Fila 8 -> A8: PE-2026-005 | C8: PE-C-002 - Ribeira X | D8: 29/11/2026 | E8: 29/11/2026 | F8: 30/noviembre/2026 | G8: 30/11/2026 | H8: 5,000.00 | I8: 0.00 | J8: 5,000.00 | K8: PENDIENTE
+Fila 9 -> A9: PE-2026-006 | C9: PE-C-029 - Gabriela  | D9
